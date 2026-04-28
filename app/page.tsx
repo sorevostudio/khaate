@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ReceiptTicker } from '@/components/ReceiptTicker';
 import { RoastCounter } from '@/components/RoastCounter';
-import { ArchetypeCard } from '@/components/ArchetypeCard';
+import { ArchetypeGrid } from '@/components/ArchetypeGrid';
 import { ShameMarquee } from '@/components/ShameMarquee';
 import { StepCarousel } from '@/components/StepCarousel';
 import { RoastFlow, type RoastFlowHandle } from '@/components/RoastFlow';
@@ -12,15 +12,6 @@ import { SpiceMeter } from '@/components/SpiceMeter';
 import { HeroBackdrop } from '@/components/HeroBackdrop';
 import { StickyCTA } from '@/components/StickyCTA';
 import { TabTitleGuilt, BiryaniEasterEgg, IdleNudge } from '@/components/EasterEggs';
-
-const ARCHETYPES = [
-  { numeral: 'I', name: 'Biryani Monogamist', flavor: 'Wahi restaurant. 47 Sundays.', stat: '87% repeat', back: 'Yeh craving nahi, marriage hai bhai.' },
-  { numeral: 'II', name: 'Teen Baje Maggi Mafia', flavor: 'Tu sota nahi. Tu marinate hota hai.', stat: '64% late-night', back: 'Sooraj ne missing declare kara di.' },
-  { numeral: 'III', name: 'Healthy Honesty Dushman', flavor: 'Ek quinoa. Chalees biryani.', stat: '1 salad / saal', back: 'Salad ek personality thi, meal nahi.' },
-  { numeral: 'IV', name: 'Cart Chhod Dene Wala', flavor: 'Cart bharta. Checkout nahi.', stat: '84 abandons', back: 'Therapist iss ko unresolved bolte hain.' },
-  { numeral: 'V', name: 'Wahi 4 Item Wala', flavor: 'Tera palate nahi, ek loop hai.', stat: '6 unique', back: 'Variety mar gayi. Tu funeral mein nahi gaya.' },
-  { numeral: 'VI', name: 'Group Order Shikar', flavor: 'Hamesha tu hi pay. Bewakoof Robin Hood.', stat: '₹14k subsidise', back: 'Settle nahi karega koi. Bata diya.' },
-];
 
 export default function Home() {
   const roastRef = useRef<RoastFlowHandle>(null);
@@ -168,9 +159,7 @@ export default function Home() {
               tap any card. it gets worse.
             </p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
-            {ARCHETYPES.map(a => <ArchetypeCard key={a.numeral} {...a} />)}
-          </div>
+          <ArchetypeGrid />
         </section>
 
         {/* HALL OF SHAME */}
