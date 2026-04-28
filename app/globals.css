@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0F0E0C;
+  color: #FAF7F2;
+  font-feature-settings: 'liga', 'kern', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Tap-to-flip mobile cards */
+.flip-card-tap[data-flipped="true"] .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Outlined KHAATE wordmark */
+.khaate-outline {
+  -webkit-text-stroke: 1px rgba(250, 247, 242, 0.35);
+  color: transparent;
+}
+
+/* Editorial display niceties */
+.display-tight { letter-spacing: -0.045em; line-height: 0.92; }
+
+/* Receipt paper card */
+.paper {
+  background: #FAF7F2;
+  color: #0F0E0C;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(15,14,12,0.04) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(15,14,12,0.04) 0, transparent 40%);
+  box-shadow:
+    4px 6px 0 rgba(15,14,12,0.9),
+    inset 0 0 60px rgba(200,52,27,0.04);
+}
+
+/* Grain overlay (procedural — no image needed) */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(circle at 25% 25%, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+    repeating-radial-gradient(circle at 75% 75%, rgba(255,90,31,0.02) 0, rgba(255,90,31,0.02) 1px, transparent 1px, transparent 4px);
+  mix-blend-mode: overlay;
+  opacity: 0.7;
+}
+
+/* Marquee mask */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* 3D card flip */
+.flip-card { perspective: 1200px; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.flip-card:hover .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Spice cursor on hover */
+.spice-cursor:hover { cursor: pointer; }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-reverse, .animate-marquee-slow,
+  .animate-wobble, .animate-fade-up, .animate-underline-draw,
+  .animate-spring-up, .animate-flicker, .animate-flash {
+    animation: none !important;
+  }
+  .flip-card-inner { transition: none !important; }
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #FF5A1F;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background: #FF5A1F;
+  color: #0F0E0C;
+}
+
+/* Hero word stagger */
+.word-rise-delay-1 { animation-delay: 60ms; }
+.word-rise-delay-2 { animation-delay: 160ms; }
+.word-rise-delay-3 { animation-delay: 280ms; }
+.word-rise-delay-4 { animation-delay: 420ms; }
+
+/* Bleeding ink stroke for the headline */
+.bleed {
+  text-shadow:
+    0 0 1px rgba(255, 90, 31, 0.35),
+    0 1px 0 rgba(255, 90, 31, 0.18);
+}
+
+/* Caution tape (for the redacted CTA strip) */
+.caution-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #F2B33D 0 14px,
+    #0F0E0C 14px 28px
+  );
+}
+
+/* Stamp box outline */
+.stamp {
+  border: 3px double currentColor;
+  letter-spacing: 0.15em;
+  padding: 6px 14px;
+  text-transform: uppercase;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Siren conic gradient */
+.siren {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 90, 31, 0.4) 30deg,
+    rgba(200, 52, 27, 0.6) 60deg,
+    transparent 90deg,
+    transparent 180deg,
+    rgba(255, 90, 31, 0.4) 210deg,
+    rgba(200, 52, 27, 0.6) 240deg,
+    transparent 270deg
+  );
+  filter: blur(40px);
+}
+
+/* Headline grain mask — looks like risograph print */
+.riso {
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(255, 90, 31, 0.08) 0, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(200, 52, 27, 0.08) 0, transparent 45%);
+}
