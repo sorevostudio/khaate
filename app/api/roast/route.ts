@@ -5,6 +5,7 @@ const STUB_ROASTS = [
   {
     archetype: 'BIRYANI MONOGAMIST',
     text: '47 baar biryani. Wahi restaurant. Wahi waqt.\nYeh craving nahi, marriage hai bhai.\nMeghana Foods se rishta-naata fix ho gaya hai tera.',
+    premiumText: '47 baar biryani. Wahi restaurant. Wahi waqt.\nYeh craving nahi, marriage hai bhai.\nMeghana Foods se rishta-naata fix ho gaya hai tera.\nTera bartan ka closet mein 12 plastic dabbey hain — sab usi ke.\nVariety mar gayi. Tu attend nahi gaya funeral mein.\n\nDiet plan jo tu follow karega (lekin sirf 4 din):\n· Monday-Thursday: roti aur dal. Bina tadka. Soul nahi hai.\n· Sunday: ek scoop biryani. Half plate. Cry karte huye.',
     stats: { totalOrders: 142, totalSpent: 48720, favoriteRestaurant: 'Meghana Foods', favoriteItem: 'Chicken Biryani', lateNightOrders: 38, avgOrderValue: 343 },
   },
   {
@@ -45,6 +46,7 @@ export async function POST(req: Request) {
     id,
     archetype: roast.archetype,
     text: roast.text,
+    premiumText: ('premiumText' in roast ? (roast as { premiumText: string }).premiumText : roast.text),
     stats: roast.stats,
     verdictNo,
   });

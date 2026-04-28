@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getVerdict } from '@/lib/verdictStore';
 import { VerdictShareBar } from './ShareBar';
+import { DirectorsCut } from './DirectorsCut';
 
 interface Params { id: string }
 
@@ -73,34 +74,7 @@ export default async function VerdictPage({ params }: { params: Promise<Params> 
 
             <VerdictShareBar archetype={v.archetype} text={v.text} id={v.id} />
 
-            {/* Director's Cut — compact */}
-            <aside className="mt-8 grid grid-cols-1 md:grid-cols-5 rounded-sm overflow-hidden">
-              <div className="md:col-span-3 bg-khaate-blood p-6 text-khaate-paper">
-                <p className="font-mono text-[9px] tracking-[0.35em] text-khaate-gold mb-2 flex items-center gap-2">
-                  <span className="inline-block w-5 h-px bg-khaate-gold" />
-                  DIRECTOR&rsquo;S CUT · ₹49
-                </p>
-                <p className="font-display text-2xl font-light leading-tight mb-3">
-                  Yeh toh <span className="italic text-khaate-gold">trailer</span> tha.
-                </p>
-                <ul className="text-[13px] text-khaate-paper/85 space-y-1 mb-4">
-                  <li>· 3x lamba roast</li>
-                  <li>· Audio version, apni awaaz mein</li>
-                  <li>· 5 meme templates</li>
-                </ul>
-                <button className="px-5 py-2.5 bg-khaate-paper text-khaate-ink rounded-full text-xs font-medium hover:bg-khaate-gold transition-colors">
-                  ₹49 do, sab dikhao →
-                </button>
-              </div>
-              <div className="md:col-span-2 bg-khaate-ink-2 p-6 flex flex-col justify-center border-t md:border-t-0 md:border-l border-khaate-paper/10">
-                <p className="font-display text-base text-khaate-paper/85 leading-snug">
-                  Free deletes in <span className="text-khaate-ember">24 hrs.</span>
-                </p>
-                <p className="font-display text-base italic text-khaate-paper">
-                  Director&rsquo;s Cut is forever.
-                </p>
-              </div>
-            </aside>
+            <DirectorsCut verdictId={v.id} alreadyPremium={v.premium} />
           </aside>
 
           {/* RIGHT — the verdict card */}
@@ -121,8 +95,13 @@ export default async function VerdictPage({ params }: { params: Promise<Params> 
 
               <div className="relative border-t border-dashed border-khaate-ink/20 pt-6">
                 <pre className="font-display text-xl md:text-3xl leading-[1.25] whitespace-pre-wrap font-light text-khaate-ink">
-                  {v.text}
+                  {v.premium && v.premiumText ? v.premiumText : v.text}
                 </pre>
+                {v.premium && (
+                  <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-khaate-blood uppercase">
+                    director&rsquo;s cut · permanent
+                  </p>
+                )}
               </div>
 
               <div className="relative mt-8 grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-5 border-t border-dashed border-khaate-ink/20 pt-6">

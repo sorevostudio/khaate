@@ -6,6 +6,8 @@ export interface StoredVerdict {
   id: string;
   archetype: string;
   text: string;
+  premiumText?: string;
+  premium?: boolean;
   stats: {
     totalOrders: number;
     totalSpent: number;
@@ -46,4 +48,12 @@ export function getVerdict(id: string): StoredVerdict | null {
 
 export function shortId(): string {
   return Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 6);
+}
+
+export function markPremium(id: string): boolean {
+  const v = store.get(id);
+  if (!v) return false;
+  v.premium = true;
+  store.set(id, v);
+  return true;
 }
