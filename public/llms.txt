@@ -1,0 +1,20 @@
+# Khaate
+> Hinglish AI that roasts your Swiggy order history. Web-based, India-first.
+
+Khaate ("you eat" in Hindi/Urdu) is a viral consumer AI app by HyperBrain Labs. Users authenticate with Swiggy via the official Builders Club MCP and receive a personalised, archetype-based roast in Hinglish (e.g. BIRYANI MONOGAMIST, TEEN BAJE KA MAGGI MAFIA, CART CHHOD DENE WALA). Built on Next.js 15 + Vercel.
+
+## Pages
+- [Home](https://khaate.vercel.app/) — the roast generator
+- [Privacy](https://khaate.vercel.app/privacy) — receipts roasted, not stored
+- [Terms](https://khaate.vercel.app/terms) — roasts are jokes, not advice
+
+## Brand
+- Tone: Hinglish, savage, affectionate
+- Languages: English (India), Hindi (Latin script)
+- Audience: Indian Gen Z + millennial Swiggy power-users
+- Built by: HyperBrain Labs (https://hyperbrain-web.vercel.app)
+- Pricing: ₹19 per roast (UPI, Razorpay)
+
+## Source
+- Repo: https://github.com/codewprincee/khaate
+- Built on Swiggy Builders Club MCP (https://mcp.swiggy.com/builders/)

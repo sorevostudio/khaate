@@ -206,7 +206,7 @@ export default function Home() {
         </footer>
 
         {/* MOBILE STICKY CTA */}
-        <StickyCTA onClick={() => roastRef.current?.start(false)} />
+        <StickyCTA onClick={() => roastRef.current?.start()} />
       </main>
     </>
   );

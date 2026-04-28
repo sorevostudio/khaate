@@ -1,15 +1,18 @@
 /**
- * Stub payments layer. In production this signs Razorpay orders + verifies
- * signatures with HMAC-SHA256. For the demo we keep it deterministic so the
- * unlock flow is testable end-to-end without real Razorpay credentials.
+ * Razorpay integration. Two products:
+ *  1. ROAST_GENERATION (₹19) — gates the actual roast (the paywall)
+ *  2. DIRECTORS_CUT (₹49) — premium upgrade on existing verdict
  *
- * To go live: set RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET env vars and the
- * stub branch is bypassed automatically.
+ * In stub mode (no RAZORPAY_KEY_ID set) the verifyPayment accepts a
+ * deterministic 'stub-sig' signature so dev/preview flows still work.
  */
 
 import crypto from 'node:crypto';
 
+export const ROAST_AMOUNT_INR = 19;
 export const DIRECTOR_CUT_AMOUNT_INR = 49;
+
+export type Product = 'roast' | 'directors_cut';
 
 export interface OrderInit {
   orderId: string;
@@ -17,24 +20,39 @@ export interface OrderInit {
   currency: 'INR';
   keyId: string;
   stub: boolean;
+  product: Product;
+  amountInr: number;
+  name: string;
+  description: string;
 }
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID ?? 'rzp_test_stub';
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET ?? 'stub_secret';
 const isStub = !process.env.RAZORPAY_KEY_ID || KEY_ID === 'rzp_test_stub';
 
-export async function createOrder(verdictId: string): Promise<OrderInit> {
-  const amountPaise = DIRECTOR_CUT_AMOUNT_INR * 100;
+const PRODUCTS: Record<Product, { inr: number; name: string; description: string }> = {
+  roast: { inr: ROAST_AMOUNT_INR, name: 'Khaate Roast', description: 'AI roast of your Swiggy receipts' },
+  directors_cut: { inr: DIRECTOR_CUT_AMOUNT_INR, name: 'Khaate Director\'s Cut', description: 'Full roast + audio + meme templates' },
+};
+
+export async function createOrder(opts: { product: Product; refId: string }): Promise<OrderInit> {
+  const meta = PRODUCTS[opts.product];
+  const amountPaise = meta.inr * 100;
+
   if (isStub) {
     return {
-      orderId: `order_stub_${verdictId}_${Date.now().toString(36)}`,
+      orderId: `order_stub_${opts.product}_${opts.refId}_${Date.now().toString(36)}`,
       amount: amountPaise,
       currency: 'INR',
       keyId: KEY_ID,
       stub: true,
+      product: opts.product,
+      amountInr: meta.inr,
+      name: meta.name,
+      description: meta.description,
     };
   }
-  // Real Razorpay order create
+
   const auth = Buffer.from(`${KEY_ID}:${KEY_SECRET}`).toString('base64');
   const res = await fetch('https://api.razorpay.com/v1/orders', {
     method: 'POST',
@@ -42,13 +60,16 @@ export async function createOrder(verdictId: string): Promise<OrderInit> {
     body: JSON.stringify({
       amount: amountPaise,
       currency: 'INR',
-      receipt: `khaate_${verdictId}`.slice(0, 40),
-      notes: { verdictId, product: 'khaate_directors_cut' },
+      receipt: `kh_${opts.product}_${opts.refId}`.slice(0, 40),
+      notes: { refId: opts.refId, product: `khaate_${opts.product}` },
     }),
   });
   if (!res.ok) throw new Error(`Razorpay create order failed: ${res.status}`);
   const json = await res.json() as { id: string; amount: number; currency: 'INR' };
-  return { orderId: json.id, amount: json.amount, currency: json.currency, keyId: KEY_ID, stub: false };
+  return {
+    orderId: json.id, amount: json.amount, currency: json.currency, keyId: KEY_ID, stub: false,
+    product: opts.product, amountInr: meta.inr, name: meta.name, description: meta.description,
+  };
 }
 
 export interface VerifyInput {
@@ -59,14 +80,17 @@ export interface VerifyInput {
 
 export function verifyPayment({ orderId, paymentId, signature }: VerifyInput): boolean {
   if (isStub) {
-    // Stub: accept signatures that look like sha256 hex (64 chars) or "stub-sig"
     return signature === 'stub-sig' || /^[a-f0-9]{64}$/i.test(signature);
   }
   const expected = crypto
     .createHmac('sha256', KEY_SECRET)
     .update(`${orderId}|${paymentId}`)
     .digest('hex');
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  try {
+    return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  } catch {
+    return false;
+  }
 }
 
 export function isStubMode(): boolean {
